@@ -1,188 +1,114 @@
-<div align="center">
+# Heritage Site 3D Models (`pastIQ`)
 
-# 🏛️ pastIQ (पास्टआईक्यू)
-### *Unlocking 5,000 Years of Indian Monumental Heritage Through Spatial 3D & Indic AI Intelligence*
+An interactive WebGL platform for exploring **101 Indian architectural monuments** in procedural 3D, paired with an interactive map, curated architectural dossiers, and an optional Groq-powered AI heritage guide with regional language translation.
 
-[![Built for Blithchron '27](https://img.shields.io/badge/Hackathon-Blithchron_'27_IIT_Gandhinagar-FF9933?style=for-the-badge&logo=target&logoColor=white)](https://github.com/2007dhruv/pastIQ)
-[![Three.js](https://img.shields.io/badge/Three.js-r160_WebGL-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
-[![Groq LPU](https://img.shields.io/badge/Groq_LPU-Ultra--Low_Latency_AI-F55036?style=for-the-badge&logo=fastapi&logoColor=white)](https://groq.com/)
-[![10 Indic Languages](https://img.shields.io/badge/Multilingual-10_Indic_Languages-138808?style=for-the-badge&logo=google-translate&logoColor=white)](#-indic-multilingual-bridge)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
-
-<br/>
-
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Cinzel&weight=700&size=24&duration=3000&pause=1000&color=FFBE3B&center=true&vCenter=true&multiline=true&width=750&height=70&lines=101+Procedural+3D+Monuments+•+Zero+Heavy+Downloads;Autonomous+AI+Epigraphy+Agent+Powered+by+Groq+LPU;Curated+Heritage+Journey+Across+5%2C000+Years+of+Dynasties" alt="Typing SVG" />
-</a>
-
-<br/>
-
-[🏛️ Explore 3D Gallery](#-core-features) • [🤖 AI Heritage Agent](#-autonomous-ai-heritage-agent) • [🌐 Indic Languages](#-indic-multilingual-bridge) • [⚡ Quickstart](#-getting-started) • [📑 Provenance & Citations](#-epigraphic-provenance--citations)
-
-</div>
+Instead of shipping multi-megabyte scanned meshes, every monument is constructed mathematically in JavaScript using **Three.js (r160)** primitives, custom surface shaders, and tiled CC0 stone textures—keeping individual monument modules lightweight and fast to load in any modern browser.
 
 ---
 
-## 📖 Executive Summary
+## Key Capabilities
 
-**pastIQ** (*Past + Intelligence*) is a next-generation cultural preservation platform built for **Blithchron '27 (IIT Gandhinagar)**. 
-
-While existing digital tourism relies on flat Wikipedia paragraphs or bloated 50MB+ 3D scans that crash mobile browsers, **pastIQ** takes an entirely novel computational approach:
-- **101 Procedural 3D Monuments** engineered purely with mathematical Three.js geometry — loading in milliseconds at less than **10 KB per model** with zero 3D file downloads.
-- **Autonomous Epigraphy & Research Agent** accelerated by **Groq's LPU inference engine**, delivering sub-second historical analysis, forgotten folklore, and verified citations from **UNESCO dossiers**, **ASI monographs**, and **medieval Sanskrit chronicles**.
-- **Indic Multilingual Engine** bridging the digital divide by translating architectural monographs into **10 Indian regional languages** in real time.
-
----
-
-## 🏛️ Architectural Heritage Gallery
-
-<div align="center">
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Rani_ki_vav_07.jpg/800px-Rani_ki_vav_07.jpg" width="100%" alt="Rani ki Vav"/>
-      <br/><b>Rani ki Vav (રાણકી વાવ)</b><br/><i>Patan, Gujarat · 11th Century Solanki Subterranean Temple</i>
-    </td>
-    <td width="50%" align="center">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/800px-Taj_Mahal_%28Edited%29.jpeg" width="100%" alt="Taj Mahal"/>
-      <br/><b>Taj Mahal (ताज महल)</b><br/><i>Agra, UP · 1632 CE Indo-Islamic Marble Marvel</i>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konark_Sun_Temple_2022.jpg/800px-Konark_Sun_Temple_2022.jpg" width="100%" alt="Sun Temple Konark"/>
-      <br/><b>Sun Temple (सूर्य मन्दिर)</b><br/><i>Konark, Odisha · 1250 CE Kalinga Celestial Chariot</i>
-    </td>
-    <td width="50%" align="center">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Stone_Chariot_Hampi.jpg/800px-Stone_Chariot_Hampi.jpg" width="100%" alt="Vittala Temple Hampi"/>
-      <br/><b>Vittala Temple (विट्ठल मन्दिर)</b><br/><i>Hampi, Karnataka · Vijayanagara Monolithic Chariot</i>
-    </td>
-  </tr>
-</table>
-</div>
+- **101 Procedural 3D Monuments (`js/monuments/`)**
+  Each landmark—from *Rani ki Vav* and *Taj Mahal* to *Kailasa Temple*, *Konark Sun Temple*, *Vittala Temple*, and *Hawa Mahal*—is built procedurally in its own ES module with real-world proportions, material assignments, and architectural details.
+- **Photorealistic Surface & Atmosphere Pipeline (`js/main.js`, `js/surface.js`, `js/textures.js`)**
+  - WebGL rendering with `ACESFilmicToneMapping`, soft shadows (`PCFSoftShadowMap`), `EffectComposer` post-processing (`GTAOPass`, `UnrealBloomPass`), and `OrbitControls`.
+  - Dynamic **Day / Night** sky shader with sun direction, drifting clouds, starfield, and architectural night lighting.
+  - Procedural terrain blending (`js/landscape.js`), coplanar z-fighting separation (`js/coplanar.js`), and CC0 diffuse stone/marble/plaster textures (`assets/textures/`).
+- **Three Complementary Views**
+  - **Editorial Landing Gallery (`home.html`)**: Served at `/` by `server.py`, showcasing curated monument collections and historical stories.
+  - **Global 3D Explorer & India Map (`index.html`)**: Interactive map (`js/india-map.js`, `js/map.js`), searchable monument index, keyboard navigation (`←` / `→`), auto-rotate, and quick plaque stats.
+  - **Monument Dossier & Isolated Viewer (`monument.html?id=<slug>`)**: Dedicated 3D inspection paired with structured architectural monographs (`js/monument-details.js`) and AI tools.
+- **AI Epigraphy & Multilingual Bridge (`js/groq-agent.js`)**
+  - **Heritage Research Agent**: Generates structured dossiers covering engineering, epigraphic inscriptions, cultural history, and source references.
+  - **Interactive Q&A Guide**: Answers monument-specific questions in context.
+  - **Multilingual Translation**: Translates monographs and Q&A responses across **9 languages** — English (`en`), Hindi (`hi`), Gujarati (`gu`), Tamil (`ta`), Telugu (`te`), Marathi (`mr`), Bengali (`bn`), Kannada (`kn`), and Punjabi (`pa`).
 
 ---
 
-## ⚡ System Architecture
+## Project Structure
 
-```mermaid
-graph TD
-    A[User / Browser] -->|Requests /| B[Editorial Gallery Home - home.html]
-    A -->|Clicks Monument| C[Isolated Viewport & Dossier - monument.html?id=...]
-    A -->|Global 3D View| D[3D Multi-Model Explorer - index.html]
-    
-    subgraph "Spatial 3D Engine (Three.js WebGL)"
-      C --> E[Procedural Mesh Construction]
-      E --> F[101 Lightweight Mathematical Models]
-      F --> G[Dynamic OrbitControls & Day/Night Lighting]
-    end
-    
-    subgraph "Indic Intelligence Core (Groq LPU)"
-      C --> H[Groq LPU Inference Engine]
-      H --> I[Archaeological Research Agent - qwen/qwen3.8-27b]
-      H --> J[Indic Multilingual Translation Engine]
-      H --> K[Interactive AI Heritage Q&A Guide]
-    end
-    
-    subgraph "Data & Provenance Layer"
-      I --> L[UNESCO Dossiers & Inscription Records]
-      I --> M[Archaeological Survey of India Monographs]
-      I --> N[Primary Medieval Texts - Prabandha Chintamani]
-    end
+```text
+Heritage-Site-3D-Modals/
+├── assets/
+│   └── textures/           # 7 CC0 diffuse maps (marble, granite, sandstone, plaster, rock)
+├── css/
+│   └── style.css           # Stylesheet for the 3D explorer stage and sidebar
+├── js/
+│   ├── monuments/          # 101 procedural monument builder modules
+│   ├── coplanar.js         # Coplanar geometry offset helper to prevent z-fighting
+│   ├── data.js             # Master registry of monuments, coordinates, and metadata
+│   ├── groq-agent.js       # Groq Chat Completions client (research, Q&A, translation)
+│   ├── helpers.js          # Shared Three.js materials, geometry helpers, and theme state
+│   ├── india-map.js        # Vector map data and projection for India
+│   ├── landscape.js        # Ground and surrounding landscape blending
+│   ├── main.js             # Primary 3D stage, post-processing, lighting, and UI bindings
+│   ├── map.js              # Interactive map controller
+│   ├── monument-details.js # Curated architectural dossiers and historical metadata
+│   ├── naturalize.js       # Organic weathering/variation pass for procedural meshes
+│   ├── surface.js          # Custom surface shaders, water animation, and reflection logic
+│   └── textures.js         # Texture loader and material-to-photo mapping
+├── vendor/
+│   └── three/              # Local Three.js shaders and post-processing utilities
+├── favicon.svg
+├── home.html               # Editorial homepage (default route on /)
+├── index.html              # Interactive map + 101-monument 3D stage
+├── monument.html           # Individual monument dossier & isolated 3D viewport
+├── server.py               # Local Python HTTP server with ES module MIME configuration
+└── README.md
 ```
 
 ---
 
-## 🌟 Core Pillars
-
-### 1. 📐 Procedural 3D WebGL Engine
-- **Zero Heavy Downloads:** Built entirely in code from primitive geometric shapes and mathematical extrusions.
-- **Ultra-Lightweight:** Loads in under **0.5 seconds** on any 4G/5G mobile browser (~2 KB per monument).
-- **Interactive Orbit Camera:** Complete 360° rotation, pitch, and zoom exploration.
-- **Day & Night Simulation:** Real-time atmospheric shader with solar angles, stars, and architectural night floodlights.
-
-### 2. 🤖 Autonomous AI Heritage Agent
-- **Powered by:** Groq LPU with ultra-low latency response times (~500 tokens/sec).
-- **Deep Inscription Analysis:** Discovers historical epigraphs, stone edicts, architectural secrets, and forgotten folklore.
-- **Verified Source Tracking:** Automatically extracts academic citations, UNESCO nomination numbers, and ASI conservation papers.
-
-### 3. 🌐 Indic Multilingual Bridge
-Heritage belongs to every citizen in their native tongue. pastIQ provides real-time AI translation across **10 regional Indian languages**:
-
-| Language | Native Script | Coverage |
-|---|---|---|
-| **English** | English | Universal International |
-| **Gujarati** | ગુજરાતી | Regional Host Language (IIT Gandhinagar) |
-| **Hindi** | हिन्दी | National Devanagari |
-| **Tamil** | தமிழ் | Dravidian Classical |
-| **Telugu** | తెలుగు | Andhra & Telangana Classical |
-| **Marathi** | मराठी | Western Deccan Heritage |
-| **Bengali** | বাংলা | Eastern Cultural Heritage |
-| **Kannada** | ಕನ್ನಡ | Vijayanagara & Hoysala Heritage |
-| **Punjabi** | ਪੰਜਾਬੀ | Northern Heritage & Sacred Shrines |
-
----
-
-## 📑 Epigraphic Provenance & Citations
-
-Every monument dossier in **pastIQ** is cross-referenced with primary historical and academic records:
-
-```
-├── 📄 UNESCO World Heritage Nomination Dossiers (Ref: 922, 252, etc.)
-├── 🏛️ Archaeological Survey of India (ASI) Vadodara, Agra & Southern Circles
-├── 📜 Prabandha-Chintāmaṇi (1304 CE) by Merutuṅga Āchārya
-├── 📚 "The Queen's Stepwell at Patan" by Dr. Kirit Mankodi (Project for Indian Cultural Studies)
-└── 📜 Padshahnama (Official Court Records of Emperor Shah Jahan)
-```
-
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-- Python 3.8+ (for local HTTP server with correct ES module MIME types)
-- Any modern web browser (Chrome, Edge, Firefox, Safari)
 
-### Installation & Launch
+- **Python 3.8+** (used to serve ES modules with proper MIME types on Windows/macOS/Linux)
+- A modern WebGL-capable browser (Chrome, Edge, Firefox, or Safari)
+- *(Optional)* A **Groq API key** if you want to run live AI research, Q&A, or translation features
+
+### Run Locally
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/2007dhruv/pastIQ.git
-   cd pastIQ
+   git clone https://github.com/Rutvik995/Heritage-Site-3D-Modals.git
+   cd Heritage-Site-3D-Modals
    ```
 
-2. **Start the pastIQ local server:**
+2. **Start the local server:**
    ```bash
    python server.py
    ```
+   `server.py` starts on port `8000` with explicit `.js` (`application/javascript`) and `.css` MIME mappings and CORS headers enabled.
 
 3. **Open in your browser:**
-   - **Editorial Homepage:** [http://localhost:8000](http://localhost:8000)
-   - **Rani ki Vav AI Dossier & Isolated 3D:** [http://localhost:8000/monument.html?id=rani-ki-vav](http://localhost:8000/monument.html?id=rani-ki-vav)
-   - **Global 101 Model Engine:** [http://localhost:8000/index.html](http://localhost:8000/index.html)
+   - **Gallery Home:** `http://localhost:8000/`
+   - **3D Explorer & India Map:** `http://localhost:8000/index.html`
+   - **Example Monument Dossier:** `http://localhost:8000/monument.html?id=rani-ki-vav`
+
+### Configuring AI Features (Optional)
+
+AI features in `js/groq-agent.js` call `https://api.groq.com/openai/v1/chat/completions` (defaulting to `qwen/qwen3.8-27b` with `openai/gpt-oss-20b` configured as fallback).
+
+- No API key is hardcoded in the repository.
+- When you trigger an AI action in the UI without a stored key, the browser prompts for your Groq API key and saves it locally in `localStorage` under `PASTIQ_GROQ_KEY`.
 
 ---
 
-## 🛠️ Technology Stack
+## Tech Stack
 
-| Component | Technology | Role |
-|---|---|---|
-| **3D Rendering** | [Three.js r160](https://threejs.org/) | WebGL geometry, OrbitControls, Post-processing |
-| **AI Inference** | [Groq LPU](https://groq.com/) | Ultra-low latency LPU execution (`qwen/qwen3.8-27b`) |
-| **Frontend** | HTML5, CSS3, ES6 Modules | Modern responsive editorial layout |
-| **Typography** | Cinzel, Playfair Display, Rozha One | Authentic museum-grade indic typography |
-| **Local Server** | Python `http.server` | Custom MIME-type streaming for ES Modules |
+| Layer | Technology |
+|---|---|
+| **3D Engine** | [Three.js r160](https://threejs.org/) (`WebGLRenderer`, `OrbitControls`, `EffectComposer`, `GTAOPass`, `UnrealBloomPass`) |
+| **Frontend** | Vanilla HTML5, CSS3, ES6 Modules |
+| **Typography** | Google Fonts (`Cinzel`, `Playfair Display`, `Plus Jakarta Sans`, `Rozha One`, `Hind`) |
+| **Textures** | CC0 surface maps from [Poly Haven](https://polyhaven.com/) |
+| **AI Inference** | [Groq API](https://groq.com/) (`qwen/qwen3.8-27b`) |
+| **Dev Server** | Python `http.server` + `socketserver` (`server.py`) |
 
 ---
 
-## 📜 License & Acknowledgments
+## Acknowledgments
 
-- **pastIQ Platform, AI Agents & Editorial UX:** Licensed under the [MIT License](LICENSE).
-- **Procedural 3D Geometry:** Adapted from community open-source Three.js landmark models under MIT.
-- **Imagery:** Wikimedia Commons & Archaeological Survey of India under Creative Commons / Public Domain.
-
-<div align="center">
-  <br/>
-  <b>Made with pride for Indian Heritage & Civilizational Preservation 🇮🇳</b>
-  <br/><br/>
-</div>
+- Built upon the open-source **pastIQ** heritage visualization codebase.
+- Surface textures sourced under CC0 from **Poly Haven**.
