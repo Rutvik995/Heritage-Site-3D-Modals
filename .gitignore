@@ -1,0 +1,10 @@
+.vercel
+.tools
+.claude
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/
+config.local.js
+.env*

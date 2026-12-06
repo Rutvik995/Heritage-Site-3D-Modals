@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#090a10"/>
+  <rect x="7" y="7" width="18" height="18" rx="2" transform="rotate(45 16 16)" fill="none" stroke="#d4af37" stroke-width="2"/>
+  <text x="16" y="21" font-family="'Cinzel', serif" font-size="12" font-weight="900" fill="#d4af37" text-anchor="middle">IQ</text>
+</svg>
